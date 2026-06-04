@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Réservation – Bobo Tourisme</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="barre-nav">
+    <div class="titre-site">
+        <span class="mot-vert">Burkina</span>
+        <span class="mot-rouge">Faso</span>
+    </div>
+    <ul class="menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="patrimoine.html">Patrimoine</a></li>
+        <li><a href="reservation.html" class="page-active">Réservation</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
+    </ul>
+</nav>
+
+<main>
+
+    <div class="titre-form">
+        <h1>Formulaire de Réservation</h1>
+    </div>
+
+    <form id="form-sejour" class="formulaire">
+
+        <div class="champ">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" required>
+            <small class="alerte" id="alerte-nom"></small>
+        </div>
+
+        <div class="champ">
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" name="prenom" required>
+            <small class="alerte" id="alerte-prenom"></small>
+        </div>
+
+        <div class="champ">
+            <label for="email">Adresse Mail</label>
+            <input type="email" id="email" name="email" required>
+            <small class="alerte" id="alerte-email"></small>
+        </div>
+
+        <div class="champ">
+            <label for="telephone">Téléphone</label>
+            <input type="tel" id="telephone" name="telephone">
+            <small class="alerte" id="alerte-telephone"></small>
+        </div>
+
+        <div class="champ">
+            <label for="ville">Ville</label>
+            <select id="ville" name="ville">
+                <option value="">Choisir une ville</option>
+                <option value="bobo">Bobo Dioulasso</option>
+                <option value="ouagadougou">Ouagadougou</option>
+                <option value="kaya">Kaya</option>
+                <option value="koudougou">Koudougou</option>
+                <option value="dedougou">Dedougou</option>
+                <option value="gaoua">Gaoua</option>
+            </select>
+            <small class="alerte" id="alerte-ville"></small>
+        </div>
+
+        <div class="champ">
+            <label for="date_arrive">Date d'arrivée</label>
+            <input type="date" id="date_arrive" name="date_arrive" required>
+            <small class="alerte" id="alerte-arrive"></small>
+        </div>
+
+        <div class="champ">
+            <label for="date_depart">Date de départ</label>
+            <input type="date" id="date_depart" name="date_depart" required>
+            <small class="alerte" id="alerte-depart"></small>
+        </div>
+
+        <div class="champ">
+            <label class="case-conditions">
+                <input type="checkbox" id="conditions" name="conditions">
+                J'accepte les conditions
+            </label>
+            <small class="alerte" id="alerte-conditions"></small>
+        </div>
+
+        <div class="zone-bouton">
+            <button type="submit" class="bouton-envoyer">Envoyer la réservation</button>
+        </div>
+
+        <div class="confirmation" id="message-ok">
+            Votre réservation a été envoyée et sera traitée dans les plus brefs délais.
+        </div>
+
+    </form>
+
+</main>
+
+<footer class="pied-page">
+    &copy; 2026 Burkina Faso | Tous droits réservés
+</footer>
+
+<script>
+    var formulaire = document.getElementById("form-sejour");
+
+    function viderAlertes() {
+        document.querySelectorAll(".alerte").forEach(function(el) {
+            el.textContent = "";
+        });
+    }
+
+    formulaire.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        var btn = document.querySelector(".bouton-envoyer");
+        btn.disabled = true;
+        document.getElementById("message-ok").style.display = "none";
+
+        viderAlertes();
+
+        var nom = document.getElementById("nom").value.trim();
+        var prenom = document.getElementById("prenom").value.trim();
+        var email = document.getElementById("email").value.trim();
+        var telephone = document.getElementById("telephone").value.trim();
+        var ville = document.getElementById("ville").value;
+        var arrive = document.getElementById("date_arrive").value;
+        var depart = document.getElementById("date_depart").value;
+        var conditions = document.getElementById("conditions").checked;
+
+        var ok = true;
+
+        if (nom.length < 1) {
+            document.getElementById("alerte-nom").textContent = "Nom obligatoire";
+            ok = false;
+        }
+
+        if (prenom.length < 1) {
+            document.getElementById("alerte-prenom").textContent = "Prénom obligatoire";
+            ok = false;
+        }
+
+        var verifEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!verifEmail.test(email)) {
+            document.getElementById("alerte-email").textContent = "Email invalide ou manquant";
+            ok = false;
+        }
+
+        var verifTel = /^\+?[0-9\s]{8,20}$/;
+        if (!verifTel.test(telephone)) {
+            document.getElementById("alerte-telephone").textContent = "Numéro de téléphone invalide";
+            ok = false;
+        }
+
+        if (ville === "") {
+            document.getElementById("alerte-ville").textContent = "Veuillez sélectionner une ville";
+            ok = false;
+        }
+
+        if (arrive === "" || depart === "") {
+            if (arrive === "") document.getElementById("alerte-arrive").textContent = "Choisir une date d'arrivée";
+            if (depart === "") document.getElementById("alerte-depart").textContent = "Choisir une date de départ";
+            ok = false;
+        } else if (new Date(depart) <= new Date(arrive)) {
+            document.getElementById("alerte-depart").textContent = "La date de départ doit être après l'arrivée";
+            ok = false;
+        }
+
+        if (!conditions) {
+            document.getElementById("alerte-conditions").textContent = "Veuillez accepter les conditions";
+            ok = false;
+        }
+
+        if (!ok) {
+            btn.disabled = false;
+            return;
+        }
+
+        var msgOk = document.getElementById("message-ok");
+        msgOk.textContent = "Votre réservation a été envoyée et sera traitée dans les plus brefs délais.";
+        msgOk.style.display = "block";
+        btn.disabled = false;
+        formulaire.reset();
+    });
+</script>
+
+</body>
+</html>
