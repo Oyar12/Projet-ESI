@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Galerie – Bobo Tourisme</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .titre-galerie {
+            text-align: center;
+            margin: 35px 0 25px;
+            color: #333;
+        }
+        .photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+            padding: 0 30px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+        .carte-photo {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+            transition: transform 0.25s, box-shadow 0.25s;
+            cursor: pointer;
+        }
+        .carte-photo:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+        .carte-photo img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+        .info-photo { padding: 12px 14px; }
+        .nom-photo { font-size: 15px; font-weight: bold; color: #222; }
+        .categorie {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 12px;
+            background: green;
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        .agrandissement {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.88);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+        }
+        .agrandissement.ouvert { display: flex; }
+        .agrandissement img {
+            max-width: 85vw;
+            max-height: 80vh;
+            border-radius: 8px;
+            display: block;
+        }
+        .btn-fermer {
+            position: fixed;
+            top: 18px;
+            right: 24px;
+            color: #fff;
+            font-size: 34px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-precedent, .btn-suivant {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            padding: 10px 14px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .btn-precedent { left: 16px; }
+        .btn-suivant { right: 16px; }
+    </style>
+</head>
+<body>
+
+<nav class="barre-nav">
+    <div class="titre-site">
+        <span class="mot-vert">Burkina</span>
+        <span class="mot-rouge">Faso</span>
+    </div>
+    <ul class="menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="patrimoine.html">Patrimoine</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+        <li><a href="galerie.html" class="page-active">Galerie</a></li>
+    </ul>
+</nav>
+
+<h1 class="titre-galerie">Notre Galerie</h1>
+
+<div class="photos" id="photos">
+
+    <div class="carte-photo" onclick="ouvrirPhoto(0)">
+        <img src="images/mareh.jpeg" alt="La mare aux hippopotames">
+        <div class="info-photo">
+            <div class="nom-photo">La mare aux hippopotames</div>
+            <span class="categorie">Paysage</span>
+        </div>
+    </div>
+
+    <div class="carte-photo" onclick="ouvrirPhoto(1)">
+        <img src="images/mausolee.jpg" alt="Le mausolée de Dioulassoba">
+        <div class="info-photo">
+            <div class="nom-photo">Le mausolée de Dioulassoba</div>
+            <span class="categorie">Culture</span>
+        </div>
+    </div>
+
+    <div class="carte-photo" onclick="ouvrirPhoto(2)">
+        <img src="images/dafra.jpeg" alt="Les silures sacrés de Dafra">
+        <div class="info-photo">
+            <div class="nom-photo">Les silures sacrés de Dafra</div>
+            <span class="categorie">Nature</span>
+        </div>
+    </div>
+
+    <div class="carte-photo" onclick="ouvrirPhoto(3)">
+        <img src="images/sitarail.jpg" alt="La gare Sitarail">
+        <div class="info-photo">
+            <div class="nom-photo">La gare Sitarail</div>
+            <span class="categorie">Lieu public</span>
+        </div>
+    </div>
+
+    <div class="carte-photo" onclick="ouvrirPhoto(4)">
+        <img src="images/mosque.jpeg" alt="La grande mosquée de Dioulassoba">
+        <div class="info-photo">
+            <div class="nom-photo">La grande mosquée de Dioulassoba</div>
+            <span class="categorie">Religion</span>
+        </div>
+    </div>
+
+    <div class="carte-photo" onclick="ouvrirPhoto(5)">
+        <img src="images/massif.jpeg" alt="Le massif du Kou">
+        <div class="info-photo">
+            <div class="nom-photo">Le massif du Kou</div>
+            <span class="categorie">Nature</span>
+        </div>
+    </div>
+
+    <div class="carte-photo" onclick="ouvrirPhoto(6)">
+        <img src="images/artisan.jpg" alt="Le quartier des artisans">
+        <div class="info-photo">
+            <div class="nom-photo">Le quartier des artisans</div>
+            <span class="categorie">Culture</span>
+        </div>
+    </div>
+
+    <div class="carte-photo" onclick="ouvrirPhoto(7)">
+        <img src="images/cathedrale.jpg" alt="La cathédrale de Bobo">
+        <div class="info-photo">
+            <div class="nom-photo">La cathédrale de Bobo</div>
+            <span class="categorie">Religion</span>
+        </div>
+    </div>
+
+    <div class="carte-photo" onclick="ouvrirPhoto(8)">
+        <img src="images/retour.webp" alt="Masques du Burkina">
+        <div class="info-photo">
+            <div class="nom-photo">Masques du Burkina</div>
+            <span class="categorie">Culture</span>
+        </div>
+    </div>
+
+    <div class="carte-photo" onclick="ouvrirPhoto(9)">
+        <img src="images/gungete.webp" alt="La Guinguette - Forêt du Kou">
+        <div class="info-photo">
+            <div class="nom-photo">La Guinguette - Forêt du Kou</div>
+            <span class="categorie">Nature</span>
+        </div>
+    </div>
+
+</div>
+
+<div class="agrandissement" id="agrandissement">
+    <button class="btn-fermer" onclick="fermerPhoto()">&#x2715;</button>
+    <button class="btn-precedent" onclick="changerPhoto(-1)">&#8592;</button>
+    <img src="" id="img-agrandie" alt="">
+    <button class="btn-suivant" onclick="changerPhoto(1)">&#8594;</button>
+</div>
+
+<footer class="pied-page">
+    &copy; 2026 Burkina Faso | Tous droits réservés
+</footer>
+
+<script>
+    var toutes = document.querySelectorAll('.carte-photo img');
+    var position = 0;
+
+    function ouvrirPhoto(i) {
+        position = i;
+        document.getElementById('img-agrandie').src = toutes[i].src;
+        document.getElementById('agrandissement').classList.add('ouvert');
+    }
+
+    function fermerPhoto() {
+        document.getElementById('agrandissement').classList.remove('ouvert');
+    }
+
+    function changerPhoto(sens) {
+        position = (position + sens + toutes.length) % toutes.length;
+        document.getElementById('img-agrandie').src = toutes[position].src;
+    }
+
+    document.getElementById('agrandissement').addEventListener('click', function(e) {
+        if (e.target === this) fermerPhoto();
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') fermerPhoto();
+        if (e.key === 'ArrowLeft') changerPhoto(-1);
+        if (e.key === 'ArrowRight') changerPhoto(1);
+    });
+</script>
+
+</body>
+</html>
